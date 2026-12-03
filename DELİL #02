@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -123,9 +122,9 @@ ARKEOLOJİ TOPLULUĞU
 </div>
 
 <script>
-const salt = "Q8YdpACLtZ4INEUaLwlaog==";
-const iv = "OEa6udk54sOKI06v";
-const veri = "o4A3EYYDdAh4lrVA262noDKBD8PI0QM8LvDfKwF2V4RKm0CI6JINE6ko2hoZZNTMS6Ex0QPvHNnW6kOq8f5TkMLs3tYOijDipoi4JHzzBrSje7K/7JGqG/H9vEb8VE+6+8M=";
+const salt = "NmFPspZuoQ6GoD+AjEv//Q==";
+const iv = "GNza4d/pC8FUWkzD";
+const veri = "GQteUH+SaLQWDyPbE9zj6uFgaC1moYHDQEw1en2B2J7gUfZg05uWWfinKbIJ99Bf/Y7O30vkC97iPhtg2/ugbgG6FCfsrST7f3NU7ChgkjYCp1xvVPAI6l+864QenXoFhos=";
 
 function coz(metin) {
     return Uint8Array.from(atob(metin),
