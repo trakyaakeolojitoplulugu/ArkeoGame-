@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArkeoGame | Delil 01</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    background: #0b1117;
+    color: #e4e4e4;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.panel {
+    width: 100%;
+    max-width: 450px;
+    background: #151e27;
+    border: 1px solid #bda36b;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+}
+
+h1 {
+    color: #bda36b;
+    letter-spacing: 4px;
+}
+
+h2 { color: #bda36b; }
+
+h3 {
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+p { line-height: 1.6; }
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin: 15px 0;
+    background: #0b1117;
+    color: white;
+    border: 1px solid #bda36b;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 20px;
+}
+
+button, .delil {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: #bda36b;
+    color: #0b1117;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.uyari {
+    color: #e49b9b;
+    font-size: 12px;
+}
+
+footer {
+    margin-top: 30px;
+    font-size: 10px;
+    color: #999;
+}
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+
+    <div style="font-size:50px;">🔒</div>
+
+    <h1>ARKEOGAME</h1>
+    <h3>KRİMİNAL SORUŞTURMA BİRİMİ</h3>
+
+    <hr>
+
+    <h2>DELİL #01</h2>
+
+    <p class="uyari">
+    GİZLİ BELGE — YETKİSİZ ERİŞİM YASAKTIR
+    </p>
+
+    <p>
+    Ölüm nedeninin belirlenmesi amacıyla ölü beden üzerinde gerçekleştirilen tıbbi incelemeye ne ad verilir?
+    </p>
+
+    <p><strong>(BÜYÜK HARFLERLE YAZINIZ)</strong></p>
+
+    <form id="form">
+        <input type="password" id="sifre"
+        placeholder="Güvenlik şifresi"
+        autocomplete="off" required>
+
+        <button type="submit">
+        ERİŞİM SAĞLA
+        </button>
+    </form>
+
+    <p id="sonuc" role="status"></p>
+    <div id="belge"></div>
+
+    <footer>
+    TRAKYA ÜNİVERSİTESİ<br>
+    ARKEOLOJİ TOPLULUĞU
+    </footer>
+
+</div>
+
+<script>
+const salt = "HV/5Yy4fuaERX6I9KrPWTQ==";
+const iv = "bWejNebVgpNzKeo3";
+const veri = "CVG9dAZCfN7uUUPbaVTVqtKcA+Z95GpGhGGVCk6gQVvxUjtaHbp9/8MsVanpYam1RjQF8BsEKBKAmq4Ra1WjfefdzufrrXOsrdJWcTbsGzMSrfAKbMucwQL9E5X1AwcDTDE=";
+
+function coz(metin) {
+    return Uint8Array.from(atob(metin), c => c.charCodeAt(0));
+}
+
+document.getElementById("form").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const sifre = document.getElementById("sifre").value.trim().normalize("NFC");
+    const sonuc = document.getElementById("sonuc");
+    const belge = document.getElementById("belge");
+
+    belge.replaceChildren();
+
+    try {
+        const anahtar = await crypto.subtle.importKey(
+            "raw",
+            new TextEncoder().encode(sifre),
+            "PBKDF2",
+            false,
+            ["deriveKey"]
+        );
+
+        const key = await crypto.subtle.deriveKey(
+            {
+                name: "PBKDF2",
+                salt: coz(salt),
+                iterations: 200000,
+                hash: "SHA-256"
+            },
+            anahtar,
+            {name: "AES-GCM", length: 256},
+            false,
+            ["decrypt"]
+        );
+
+        const acik = await crypto.subtle.decrypt(
+            {name: "AES-GCM", iv: coz(iv)},
+            key,
+            coz(veri)
+        );
+
+        const adres = new TextDecoder().decode(acik);
+
+        sonuc.style.color = "#65db91";
+        sonuc.textContent = "ERİŞİM ONAYLANDI!";
+
+        const link = document.createElement("a");
+        link.href = adres;
+        link.className = "delil";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "DELİLİ GÖRÜNTÜLE";
+        belge.appendChild(link);
+
+    } catch {
+        sonuc.style.color = "#ff5555";
+        sonuc.textContent = "ERİŞİM REDDEDİLDİ! Hatalı şifre.";
+    }
+});
+</script>
+
+</body>
+</html>
